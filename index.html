@@ -14,7 +14,7 @@
 --ink:#23263b;--muted:#545970;--navy:#26324f;--slate:#b3b6c6;--pale:#f1f0f7;--sakura:#f4a3bd;--sakura-s:#fde8ef;--sakura-i:#a0294f;--matcha:#8fc46a;--matcha-s:#e3f3d6;--matcha-i:#2f5f16;--sky:#9fcdee;--sky-s:#dceefb;--fade:rgba(18,25,43,.86);--fade-m:rgba(18,25,43,.62);--lift:0 2px 12px rgba(27,36,56,.18);--bg:#fff;--surface:#fff;--line:#dcdfe6;--line-strong:#6b7690;--sel:#26324f;--sel-s:#f1f0f7;--focus:#0059c9;--quiet:#f1f0f7;
 /* Status is drawn, not colored: solid ring = planned, filled = booked, dashed = idea */
 --plan:var(--matcha);--opt:var(--sakura);--other:var(--sakura);--closed:#dcdcdc;
---food:#f6a58f;--sight:var(--sky);--act:#c5b3ef;--shop:var(--sakura);--nature:var(--matcha);
+--food:var(--sakura);--culture:#f2a071;--nature:#6fd0c0;--view:#8fb0f7;--shop:#f5d265;--act:#c5a5f2;
 /* Quiet map, so the ridden lines are the only color on it */
 --water:#cfe5f4;--land:#f5f4f7;--ward:#f9f8fb;--ward-line:#e6e3ec;--rail:#d5d4df;
 --fs-xl:1.5rem;--fs-h:2.75rem;--fs-b:1rem;--fs-l:1.125rem;--fs-m:1rem;--fs-t:1.125rem;--fs-s:1rem;--fs-xs:.8125rem;--fs-in:1rem;--fs-n:1.125rem;--fs-pin:14px;
@@ -138,8 +138,9 @@ h2{margin:0;font-size:var(--fs-l);line-height:var(--lh-t)}.sechead h2{flex:1;min
 .s0{--c:var(--plan)}.s1,.s2{--c:var(--line-strong)}.s3{--c:var(--line)}
 .num.s2,.pin.s2 i,.ld.s2,.num.s1,.pin.s1 i{border-width:var(--bw2);border-style:dashed}
 .num.bkd,.pin.bkd i,.ld.bkd{background:var(--c);color:var(--surface)}
-.k-hotel.hotel{--c:var(--ink)}
-body.cm-cat .k-food{--c:var(--food)}body.cm-cat .k-sight{--c:var(--sight)}body.cm-cat .k-act{--c:var(--act)}body.cm-cat .k-shop{--c:var(--shop)}body.cm-cat .k-nature{--c:var(--nature)}body.cm-cat .k-hotel{--c:var(--slate)}
+.k-hotel.hotel{--c:var(--ink)}.ti.k-hotel{--c:var(--sky)}
+/* Ideas always wear their activity color; planned places only when "All places" is picked */
+:is(.s2,.ti,body.cm-cat *).k-food{--c:var(--food)}:is(.s2,.ti,body.cm-cat *).k-culture{--c:var(--culture)}:is(.s2,.ti,body.cm-cat *).k-nature{--c:var(--nature)}:is(.s2,.ti,body.cm-cat *).k-view{--c:var(--view)}:is(.s2,.ti,body.cm-cat *).k-shop{--c:var(--shop)}:is(.s2,.ti,body.cm-cat *).k-act{--c:var(--act)}body.cm-cat .k-hotel{--c:var(--slate)}
 .num .mi,.pin i .mi{width:var(--ic);height:var(--ic)}
 /* Status word: filled = booked, outlined = planned, dashed = idea (same code as the rings) */
 .tag{display:inline-block;margin-right:var(--s2);padding:0 var(--s1);border:var(--bw) solid var(--c);color:var(--ink);font-size:var(--fs-xs);font-weight:var(--fw-b);white-space:nowrap}
@@ -344,11 +345,11 @@ body.cm-cat .tag{background:var(--c);color:var(--ink)}
 .pin i,.ld,.pin.s1 i,.pin.s2 i,.ld.s2{border:var(--bw2) solid var(--surface);background:var(--c);color:var(--ink);box-shadow:0 0 0 var(--bw) var(--ink)}
 body:not(.cm-cat) .bkd{--c:var(--matcha-i)}body:not(.cm-cat) .pin.bkd i,.ld.bkd{color:var(--surface)}
 .pin.hotel i,.ld.hotel,body.cm-cat .pin.hotel i{border-radius:var(--s2);background:var(--sky);color:var(--ink);border:var(--bw2) solid var(--surface);box-shadow:0 0 0 var(--bw) var(--ink)}
-.pin.idea{z-index:0}.pin.idea i{box-shadow:0 0 0 var(--bw) var(--sakura-i)}
+.pin.idea{z-index:0}.pin.idea i{box-shadow:0 0 0 var(--bw) var(--ink)}
 :is(.s1,.s2){--c:var(--opt)}.clu.day i{white-space:nowrap}.r2 .tr{margin-left:0;padding-left:0}.tsw{padding:0 var(--s2) 0 0}.tsw .sw,.tchip .sw{background:var(--line-strong);border-color:var(--line-strong)}.tsw .sw{position:relative;width:var(--sw-w);height:var(--dot);border-radius:var(--r-pill)}.tsw .sw::after,.tchip .sw::after{content:"";position:absolute;top:var(--bw2);bottom:var(--bw2);left:var(--bw2);width:14px;border-radius:var(--r-pill);background:var(--surface)}
 .tsw[aria-checked="true"] .sw,.tchip[aria-pressed="true"] .sw{background:var(--matcha-i);border-color:var(--matcha-i)}.tsw[aria-checked="true"] .sw::after,.tchip[aria-pressed="true"] .sw::after{left:auto;right:var(--bw2)}
-.chip.s0[aria-pressed="true"] .bx{background:var(--matcha);color:var(--ink);border-color:var(--matcha-i)}.chip.s2[aria-pressed="true"] .bx{background:var(--sakura);color:var(--ink);border-color:var(--sakura-i)}
-.pin.dot i{border-width:var(--bw2);box-shadow:0 0 0 var(--bw) var(--ink)}.pin.idea.dot i{box-shadow:0 0 0 var(--bw) var(--sakura-i)}
+.chip.s0[aria-pressed="true"] .bx{background:var(--matcha);color:var(--ink);border-color:var(--matcha-i)}.chip.s2[aria-pressed="true"] .bx{background:var(--navy);color:var(--surface);border-color:var(--navy)}
+.pin.dot i{border-width:var(--bw2);box-shadow:0 0 0 var(--bw) var(--ink)}
 .pin.on i{border:var(--bw3) solid var(--surface);background:var(--ink);color:var(--surface);box-shadow:0 0 0 var(--bw3) var(--ink)}
 .stsign,.wkm,.lnm{border-radius:var(--s1)}.stsign{border-color:var(--navy);overflow:hidden}.wkm{background:var(--navy)}
 .pph{border-radius:var(--r-tile)}
@@ -358,7 +359,7 @@ body:not(.cm-cat) .bkd{--c:var(--matcha-i)}body:not(.cm-cat) .pin.bkd i,.ld.bkd{
  .grabbtn span{border-radius:var(--r-pill);background:var(--slate)}
  header{position:relative;height:auto;padding:0 var(--s4) var(--s1);pointer-events:auto}
  .fpanel{border-radius:var(--r-box) var(--r-box) 0 0}
- .legend{border-radius:var(--r-pill);padding:var(--s2) var(--s3)}}
+ .legend{border-radius:var(--r-card);padding:var(--s2) var(--s3)}.legend ul{display:grid;grid-template-columns:repeat(3,auto);gap:6px var(--s3)}}
 
 
 .hero select{height:var(--tap)}.tseg .chip.tsw{padding-left:0}
@@ -394,9 +395,14 @@ header{touch-action:pinch-zoom!important}
 .pin.dot i{width:20px;height:20px}.pin .gi{display:none}
 body.cm-cat .pin.dot i{width:var(--s5);height:var(--s5)}body.cm-cat .pin .gi{display:grid}body.cm-cat .pin .si{display:none}
 body.cm-cat .pin.dot i .mi{width:var(--ic);height:var(--ic)}
-body:not(.cm-cat) .pin.dot.s2 i,body:not(.cm-cat) .ld.s2{width:14px;height:14px;border-radius:var(--s0);transform:rotate(45deg)}body:not(.cm-cat) .ld.s2{width:var(--s3);height:var(--s3);margin:0 3px;border-width:0!important}
+body:not(.cm-cat) .pin.dot.s2 i,body:not(.cm-cat) .ld.s2{width:22px;height:22px;border-width:var(--bw);border-radius:var(--s1);transform:rotate(45deg)}body:not(.cm-cat) .ld.s2{width:var(--ic);height:var(--ic);margin:0 3px;border-width:0!important;border-radius:3px}
+body:not(.cm-cat) .pin.dot.s2 .gi{display:grid}body:not(.cm-cat) :is(.pin.dot,.ld).s2 .mi{transform:rotate(-45deg)}body:not(.cm-cat) .pin.dot.s2 .mi{width:15px;height:15px}
+@media(min-width:901px) and (min-height:501px){.legend ul{gap:var(--s2)}}.legend .ld{margin:0}body:not(.cm-cat) .legend .ld.s2{margin:0 1px}
+@media(max-width:374px){.legend{padding:var(--s2)!important;font-size:.75rem}.legend ul{column-gap:var(--s1)!important}.legend li{gap:var(--s0)!important}}body.cm-cat .pin.bkd:not(.on) i{color:var(--ink)}
+.tag .ci{display:inline-grid;vertical-align:-3px;margin-right:var(--s1)}.tag.s2{background:var(--c)}
+.fchip .ti[class*="k-"]{display:grid;place-items:center;width:var(--s5);height:var(--s5);margin-left:calc(-1 * var(--s1));border-radius:50%;background:var(--c);color:var(--ink)}
 .pin em{position:absolute;top:var(--s0);right:var(--s0);display:grid;place-items:center;width:var(--ic);height:var(--ic);border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:0 0 0 var(--bw) var(--ink)}
-.pin em .mi{width:var(--s3);height:var(--s3)}.pin em.dia{width:10px;height:10px;top:5px;right:5px;border-radius:1px;transform:rotate(45deg);background:var(--sakura)}
+.pin em .mi{width:var(--s3);height:var(--s3)}.pin em.dia{width:10px;height:10px;top:5px;right:5px;border-radius:1px;transform:rotate(45deg);background:var(--c)}
 .leaflet-top .leaflet-control{margin-top:calc(var(--s3) + var(--sat))}.legend{top:calc(var(--s3) + var(--sat));right:calc(var(--s3) + var(--sar))}
 .mapcredit{padding-right:calc(var(--s2) + var(--sar))}.mapcredit{font-size:.75rem}.mapcredit a{display:inline-block;line-height:24px}
 .credit a{display:inline-block;padding:var(--s3) 0}
@@ -483,13 +489,13 @@ const isPhone=()=>matchMedia("(max-width:559px),(max-width:900px) and (min-heigh
 const ST=[["Planned",["Hotel","Booked","Planned"]],["Backup",[]],["Ideas",["Other","Cut","Optional","Backup"]],["Closed",["Closed / removed"]]];
 const grp=r=>ST.findIndex(s=>s[1].includes(r["Plan status"]));
 const stLabel=r=>grp(r)===2?(r["Plan status"]==="Optional"?"Option":"Idea"):r["Plan status"];
-// Category colour groups (Color by: Category)
-const CATK={"Food":"food","Café/Dessert":"food","Nightlife/Bar":"food","Museums & Art":"sight","Temples & Shrines":"sight","Views":"sight","Theme/Experience":"act","Shopping":"shop","Parks & Gardens":"nature","HOTEL":"hotel"};
-const KN={food:["Food & drink","Food","Food"],sight:["Sights","Sight","Sights"],act:["Activities & experiences","Activity","Activities"],shop:["Shopping","Shopping","Shopping"],nature:["Nature & parks","Nature","Nature"],hotel:["Hotel","Hotel","Hotel"]};
-const KI={food:"restaurant",sight:"visibility",act:"attractions",shop:"shopping_bag",nature:"park",hotel:"hotel"};
+// Activity color groups: ideas always use them, planned places only with "Activity colors: All places"
+const CATK={"Food":"food","Café/Dessert":"food","Nightlife/Bar":"food","Museums & Art":"culture","Temples & Shrines":"culture","Views":"view","Theme/Experience":"act","Shopping":"shop","Parks & Gardens":"nature","HOTEL":"hotel"};
+const KN={food:["Food & drink","Food","Food"],culture:["Museums & temples","Culture","Culture"],nature:["Nature & parks","Nature","Nature"],view:["Views","View","Views"],shop:["Shopping","Shopping","Shopping"],act:["Activities","Activity","Activities"],hotel:["Hotel","Hotel","Hotel"]};
+const KI={food:"restaurant",culture:"museum",nature:"park",view:"visibility",shop:"shopping_bag",act:"attractions",hotel:"hotel"};
 const catKey=r=>CATK[r.Category]||"act";
 const kc=r=>`s${grp(r)} k-${catKey(r)}${r["Plan status"]==="Booked"?" bkd":""}`;
-const stTag=r=>{const k=catKey(r),sl=stLabel(r);return `<span class="tag st ${kc(r)}${r["Plan status"]==="Planned"?" pl":k==="hotel"?" hot":""}"><span class="sl">${esc(sl)}</span><span class="cl">${KN[k][1]}${k==="hotel"?"":`<span class="cs2"> · ${esc(sl)}</span>`}</span></span>`};
+const stTag=r=>{const k=catKey(r),sl=stLabel(r);return `<span class="tag st ${kc(r)}${r["Plan status"]==="Planned"?" pl":k==="hotel"?" hot":""}"><span class="sl">${grp(r)===2?`<span class="ci" aria-hidden="true">${ic(KI[k])}</span>${KN[k][1]} ${esc(sl.toLowerCase())}`:esc(sl)}</span><span class="cl">${KN[k][1]}${k==="hotel"?"":`<span class="cs2"> · ${esc(sl)}</span>`}</span></span>`};
 
 // ---------- Days ----------
 const DAYS=["Wed Jan 6","Thu Jan 7","Fri Jan 8","Sat Jan 9","Sun Jan 10","Mon Jan 11","Tue Jan 12"];
@@ -557,10 +563,10 @@ const showTr=()=>{const d=by==="day";tr.hidden=!d;nowEl.hidden=!d;nowEl.textCont
 const stg=document.createElement("div");stg.className="stgrp";stg.setAttribute("role","group");stg.setAttribute("aria-label","Show places by status");r2.append(stg);
 const stChips=ST.map((x,i)=>{const b=document.createElement("button");b.type="button";b.className=`chip st s${i}`;b.dataset.s=i;if(!D.some(r=>grp(r)===i))b.hidden=true;b.innerHTML=`<span class="bx" aria-hidden="true">${ic("check")}</span>${x[0]}`;b.onclick=()=>{togS(F.st,i);apply()};stg.append(b);return b});
 const stB=stChips.filter(b=>!b.hidden).map(o=>{const b=o.cloneNode(true);b.onclick=()=>{togS(F.st,+b.dataset.s);apply()};$("f-st").append(b);return b});
-// Color by: Status | Category. Saved on this device.
+// Activity colors on: ideas only ("status") | all places ("category"). Saved on this device.
 let cmode="status";try{if(localStorage.getItem("tk-colormode")==="category")cmode="category"}catch(err){}
 const cmW=document.createElement("div");cmW.className="cmode";cmW.setAttribute("role","group");cmW.setAttribute("aria-labelledby","cml");
-cmW.innerHTML='<span class="cml" id="cml">Color by</span><span class="seg"><button type="button" data-cm="status">Status</button><button type="button" data-cm="category">Category</button></span>';
+cmW.innerHTML='<span class="cml" id="cml">Activity colors</span><span class="seg"><button type="button" data-cm="status">Ideas only</button><button type="button" data-cm="category">All places</button></span>';
 $("f-view").append(cmW);
 // Jump to an area in the long All list
 const jumpW=document.createElement("span");jumpW.className="sortw jump";jumpW.innerHTML=`<span aria-hidden="true">Jump to area</span>${ic("expand_more")}<select aria-label="Jump to an area in the list"></select>`;r2.append(jumpW);
@@ -570,7 +576,7 @@ const secId=a=>"h-"+esc(a).replace(/\W/g,"");
 const legEl=document.getElementById("legend");
 function renderLegend(){const cat=cmode==="category";
  const rows=cat?Object.entries(KN).map(([k,n])=>`<li><i class="ld k-${k}${k==="hotel"?" hotel":""}" aria-hidden="true">${k==="hotel"?"H":ic(KI[k])}</i><span class="lf">${n[0]}</span><span class="lsh" aria-hidden="true">${n[2]}</span></li>`)
-  :ST.map((x,i)=>D.some(r=>grp(r)===i&&r["Plan status"]!=="Hotel")?`<li><i class="ld s${i}" aria-hidden="true"></i>${x[0]}</li>${i===0?`<li><i class="ld s0 bkd" aria-hidden="true">${ic("check")}</i>Booked</li>`:""}`:"").concat(D.some(r=>r.Category==="HOTEL")?['<li><i class="ld hotel" aria-hidden="true">H</i>Hotel</li>']:[]);
+  :['<li><i class="ld s0" aria-hidden="true"></i>Planned</li>',`<li><i class="ld s0 bkd" aria-hidden="true">${ic("check")}</i>Booked</li>`,'<li><i class="ld hotel" aria-hidden="true">H</i>Hotel</li>'].concat(Object.entries(KN).filter(([k])=>D.some(r=>grp(r)===2&&catKey(r)===k)).map(([k,n])=>`<li><i class="ld s2 k-${k}" aria-hidden="true">${ic(KI[k])}</i><span class="vh">Idea: </span><span class="lf">${n[0]}</span><span class="lsh">${n[2]}</span></li>`));
  legEl.innerHTML=`<ul role="list">${rows.join("")}</ul>`}
 const setCmode=m=>{cmode=m;document.body.classList.toggle("cm-cat",m==="category");cmW.querySelectorAll("[data-cm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cm===m));renderLegend();if(typeof LM!=="undefined"&&LM)arrange();try{localStorage.setItem("tk-colormode",m)}catch(err){}};
 cmW.onclick=e=>{const b=e.target.closest("[data-cm]");if(b)setCmode(b.dataset.cm)};
@@ -936,7 +942,7 @@ function drawMap(V){initMap();if(!LM)return;
  if(dayMode&&legsMode!=="off"&&HOTELR&&RT[dayF]&&(RT[dayF].start||RT[dayF].end))pts.push([+HOTELR.Latitude,+HOTELR.Longitude]);
  const key=dayF+"|"+[...F.ar].join(",")+"|"+by;if(key!==lastFit&&pts.length){lastFit=key;LM.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[56,legClear()],paddingBottomRight:[isPhone()||isShort()?24:190,24+fitCover()],maxZoom:15,animate:!RM})}
  arrange();setTimeout(()=>LM.invalidateSize(),0)}
-function dress(mk,r,numbered){const el=mk.getElement();if(!el)return;el.setAttribute("role","button");el.setAttribute("aria-label",`${numbered?"Stop "+(r.Stop===0?"airport":r.Stop)+": ":""}${dispName(r)}, ${stLabel(r)}`);el.classList.toggle("on",sel===mk._i)}
+function dress(mk,r,numbered){const el=mk.getElement();if(!el)return;el.setAttribute("role","button");el.setAttribute("aria-label",`${numbered?"Stop "+(r.Stop===0?"airport":r.Stop)+": ":""}${dispName(r)}, ${grp(r)===2?KN[catKey(r)][1]+" "+stLabel(r).toLowerCase():stLabel(r)}`);el.classList.toggle("on",sel===mk._i)}
 // Pins never sit on top of each other. All view, zoomed out: close pins join one bubble with a count (ring = status/category mix).
 // Day view, or zoomed in: overlapping pins slide apart, with a thin line back to the real spot. Positions are worked out per zoom level.
 const TOUCH=matchMedia("(pointer:coarse)").matches,CLU_R=TOUCH?50:40,CLU_Z=16; // fingers need pins further apart
@@ -953,16 +959,16 @@ function arrange(){if(!LM||!PL)return;if(!CL)CL=L.layerGroup().addTo(LM);CL.clea
  ms.forEach(m=>{if(show.includes(m)){if(!PL.hasLayer(m))PL.addLayer(m)}else if(PL.hasLayer(m))PL.removeLayer(m)});
  spread(show,P,bub);labels()}
 function cluster(g){const cat=cmode==="category",n=g.m.length,cnt={};
- g.m.forEach(m=>{const r=D[m._i],k=cat?`k-${catKey(r)}`:`s${grp(r)}`;cnt[k]=(cnt[k]||0)+1});
- const C={"s0":"--plan","s1":"--opt","s2":"--other","s3":"--closed","k-food":"--food","k-sight":"--sight","k-act":"--act","k-shop":"--shop","k-nature":"--nature","k-hotel":"--ink"};
- let at=0;const ring=Object.keys(cnt).sort().map(k=>{const a=at;at+=cnt[k]/n*360;return `var(${C[k]}) ${a.toFixed(1)}deg ${at.toFixed(1)}deg`}).join(",");
+ g.m.forEach(m=>{const r=D[m._i],k=cat||grp(r)===2?`k-${catKey(r)}`:`s${grp(r)}`;cnt[k]=(cnt[k]||0)+1});
+ const C={"s0":"--plan","s1":"--opt","s2":"--other","s3":"--closed","k-food":"--food","k-culture":"--culture","k-nature":"--nature","k-view":"--view","k-shop":"--shop","k-act":"--act","k-hotel":"--ink"};
+ let at=0;const ring=Object.keys(C).filter(k=>cnt[k]).map(k=>{const a=at;at+=cnt[k]/n*360;return `var(${C[k]}) ${a.toFixed(1)}deg ${at.toFixed(1)}deg`}).join(",");
  const day=dayF!=="All",size=day?26:n<10?34:n<30?40:46;
  const c=L.marker(LM.layerPointToLatLng(g.p),{pane:"pins",keyboard:true,autoPanOnFocus:false,zIndexOffset:day?-5000:0,icon:L.divIcon({className:day?"clu day":"clu",iconSize:[46,46],iconAnchor:[23,23],html:`<i style="--cz:${size}px;--ring-bg:conic-gradient(${ring})"><b>${day?"+":""}${n}</b></i>`})});
  c.on("click",()=>{const b=L.latLngBounds(g.m.map(m=>m._ll)),z=LM.getZoom(),o={paddingTopLeft:[56,legClear()],paddingBottomRight:[24,24+sheetCover()],animate:!RM};
   const tz=Math.max(z+1,Math.min(CLU_Z+1,LM.getBoundsZoom(b,false,L.point(80,legClear()+24+sheetCover()))));
   const mid=LM.project(b.getCenter(),tz).add([-16,(sheetCover()-legClear()+24)/2]);LM.once("moveend",()=>setTimeout(()=>{if(document.activeElement===document.body)LM.getContainer().focus({preventScroll:true})},0));LM.setView(LM.unproject(mid,tz),tz,{animate:!RM})});
- c.addTo(CL);const el=c.getElement();if(el){el.setAttribute("role","button");el.setAttribute("aria-label",`${n} places here${cat?"":`: ${ST.map((x,i)=>cnt["s"+i]?`${cnt["s"+i]} ${x[0].toLowerCase()}`:"").filter(Boolean).join(", ")}`}. Zoom in`)}c._ll=c.getLatLng();c._r=TOUCH?Math.max(size/2,20):size/2;return c}
-function spread(show,P,bub){const it=show.map(m=>{const o=P(m);return{m,o,p:o.clone(),r:TOUCH?(m._big?20:18):m._big?17:11,low:m._idea,fix:D[m._i]["Plan status"]==="Hotel"}});
+ c.addTo(CL);const el=c.getElement();if(el){el.setAttribute("role","button");el.setAttribute("aria-label",`${n} places here${cat?"":`: ${ST.map((x,i)=>(c=>c?`${c} ${x[0].toLowerCase()}`:"")(g.m.filter(m=>grp(D[m._i])===i).length)).filter(Boolean).join(", ")}`}. Zoom in`)}c._ll=c.getLatLng();c._r=TOUCH?Math.max(size/2,20):size/2;return c}
+function spread(show,P,bub){const it=show.map(m=>{const o=P(m);return{m,o,p:o.clone(),r:TOUCH?(m._big?20:18):m._big?17:m._idea||grp(D[m._i])===2?15:11,low:m._idea,fix:D[m._i]["Plan status"]==="Hotel"}});
  bub.forEach(m=>{const o=P(m);it.push({m,o,p:o.clone(),r:m._r,low:dayF!=="All",fix:false})});
  if(dayF!=="All"&&HOTELR&&!show.some(m=>D[m._i]===HOTELR)){const o=LM.latLngToLayerPoint([+HOTELR.Latitude,+HOTELR.Longitude]);it.push({m:null,o,p:o.clone(),r:17,fix:true})}
  for(let k=0;k<200;k++){let moved=false;for(let a=0;a<it.length;a++)for(let b=a+1;b<it.length;b++){const A=it[a],B=it[b],min=A.r+B.r;let v=B.p.subtract(A.p),d=v.distanceTo([0,0]);if(d>=min-.5)continue;moved=true;
@@ -1005,8 +1011,8 @@ function nearby(b){const i=+b.dataset.near,box=b.closest(".pop").querySelector("
  const pu=MK[i]&&MK[i].getPopup();if(pu){pu.update();b.focus({preventScroll:true})}} // update() re-pans the map to fit
 // ---------- Filters panel ----------
 const fp=$("fpanel"),scrim=$("scrim");$("fclose").innerHTML=ic("close");
-const mkChip=(icon,label)=>{const b=document.createElement("button");b.type="button";b.className="fchip";b.setAttribute("aria-pressed","false");b.innerHTML=`<span class="ck ii" aria-hidden="true">${ic("check")}</span>${icon?`<span class="ti ii" aria-hidden="true">${ic(icon)}</span>`:""}<span aria-hidden="true">${esc(label)}</span> <span class="fc" aria-hidden="true"></span>`;return b};
-const tyB=TYPES.map(([k,l,i])=>{const b=mkChip(i,l);b.onclick=()=>{togS(F.ty,k);apply()};$("f-ty").append(b);return b});
+const mkChip=(icon,label,k="")=>{const b=document.createElement("button");b.type="button";b.className="fchip";b.setAttribute("aria-pressed","false");b.innerHTML=`<span class="ck ii" aria-hidden="true">${ic("check")}</span>${icon?`<span class="ti ii${k?" k-"+k:""}" aria-hidden="true">${ic(icon)}</span>`:""}<span aria-hidden="true">${esc(label)}</span> <span class="fc" aria-hidden="true"></span>`;return b};
+const tyB=TYPES.map(([k,l,i])=>{const b=mkChip(i,l,k==="HOTEL"?"hotel":CATK[k]);b.onclick=()=>{togS(F.ty,k);apply()};$("f-ty").append(b);return b});
 const arB=areas.map(x=>{const lb=document.createElement("label");lb.className="arow";lb.innerHTML=`<input type="checkbox"><span class="an">${esc(an(x))}</span><span class="ac" aria-hidden="true"></span><span class="vh"></span>`;
  const cb=lb.querySelector("input");cb.onchange=()=>{cb.checked?F.ar.add(x):F.ar.delete(x);apply()};$("f-ar").append(lb);return lb});
 const szB=SIZES.map(([z,l])=>{const b=mkChip("",l);b.onclick=()=>{togS(F.sz,z);apply()};$("f-sz").append(b);return b});
