@@ -67,6 +67,8 @@ window.realMap=function(map,onReal,onDrawn){
   const layer=L.maplibreGL({style:style(),pane:"real",interactive:false,fadeDuration:0}).addTo(map),gl=layer.getMaplibreMap();
   gl.on("sourcedata",e=>{if(!real&&e.tile&&e.tile.state==="loaded"){real=true;clearTimeout(timer);onReal()}});
   gl.on("error",()=>{}); // one missing tile is not worth an error; the timer covers a map that never comes
+  // Only a backdrop: screen readers get the pins and the list instead
+  gl.getContainer().setAttribute("aria-hidden","true");const cv=gl.getCanvas();cv.removeAttribute("tabindex");cv.removeAttribute("role");cv.removeAttribute("aria-label");
   window.REALGL=gl;
  }).catch(fail)};
 })();
