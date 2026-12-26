@@ -721,25 +721,17 @@ function walkDay(a,rs,emit0){const emit=p=>{if(p.leg)p.leg.a=a;emit0(p)};const L
 const nearH=a=>{const rs=nearIdeas(a);return rs.length?`<section class="ap near2" aria-labelledby="h-near"><div class="sechead"><h2 id="h-near">Ideas near this day <small>${rs.length} closest</small></h2></div><div class="grid${OPENA.has("near")?" all":""}">${rs.map(r=>cardH(r,D.indexOf(r),a)).join("")}</div>${areaFoot("near",rs.length)}</section>`:""};
 function dayFlow(a,rs){let h="";walkDay(a,rs,p=>{
  if(p.div)h+=divider(p.div,p.t);else if(p.card)h+=cardH(p.card,D.indexOf(p.card),a,p.g);else h+=legBox(p.leg)});return h}
-// Google Maps route for a day: public directions URL (no key), stops in itinerary order, starting at the hotel except on arrival day (starts at the airport, no leg from the hotel).
-// Phones accept at most 3 waypoints, so longer days are split into parts that chain end to start.
-const GM_MAX_WP=3;
+// Google Maps route for a day: one public directions URL (no key) with every stop in itinerary order, starting at the hotel except on arrival day (starts at the airport).
+// Google documents 9 waypoints per link (3 in phone browsers). A longer day merges its closest neighboring stops, such as two in the same building, until it fits.
+const GM_MAX_WP=9;
 const llOf=r=>`${+r.Latitude},${+r.Longitude}`;
-function routeParts(a){const all=dayStops(a);if(!all.length)return[];const fromHotel=!(all[0].Stop===0&&!(LEGS[a]||{}).start);
- if(all.some(r=>r.Alt)){const gs=[];all.forEach(r=>{const g=gs[gs.length-1];if(g&&g.k===r.Alt)g.rs.push(r);else gs.push({k:r.Alt,rs:[r]})});
-  return gs.flatMap(g=>routeParts1(g.rs,fromHotel).map(p=>Object.assign(p,{alt:g.k})))}
- return routeParts1(all,fromHotel)}
-function routeParts1(st,fromHotel){
- const pts=(HOTELR&&fromHotel&&st[0]!==HOTELR?[{r:HOTELR,lab:"hotel"}]:[]).concat(st.map(r=>({r,lab:r.Stop===0?"airport":"stop "+r.Stop})));
- if(pts.length===1)return[{pts,url:`https://www.google.com/maps/dir/?api=1&destination=${llOf(pts[0].r)}`}];
- const out=[];for(let k=0;k<pts.length-1;k+=GM_MAX_WP+1){const seg=pts.slice(k,k+GM_MAX_WP+2);if(seg.length<2)break;
-  const wp=seg.slice(1,-1).map(p=>llOf(p.r)).join("%7C");
-  out.push({pts:seg,url:`https://www.google.com/maps/dir/?api=1&origin=${llOf(seg[0].r)}&destination=${llOf(seg[seg.length-1].r)}${wp?"&waypoints="+wp:""}`})}
- return out}
-function routeH(a){const P=routeParts(a);if(!P.length)return"";
- const one=P.length===1&&!P[0].alt,from=p=>p.pts[0].lab,to=p=>p.pts[p.pts.length-1].lab;
- const link=(p,j)=>`<a class="lnk" href="${p.url}" target="_blank" rel="noopener" aria-label="${one?`Open ${esc(a)} route in Google Maps, ${from(p)} to ${to(p)}`:`Open part ${j+1} of ${P.length} of the ${esc(a)} route in Google Maps, ${from(p)} to ${to(p)}`} (opens in new tab)">${one?"Open the day in Google Maps":p.alt?`${esc(p.alt.split(" · ").pop())}: ${cap(from(p)).replace(/^Stop /,"")} → ${to(p).replace(/^stop /,"")}`:`${cap(from(p)).replace(/^Stop /,"")} → ${to(p).replace(/^stop /,"")}`}</a>`;
- return `<div class="route" role="group" aria-label="${esc(a)} route in Google Maps">${one?"":`<span class="rl">${P[0].alt?"Google Maps:":"Google Maps route:"}</span>`}${P.map(link).join("")}</div>`}
+const gmGap=(a,b)=>Math.hypot(a.Latitude-b.Latitude,(a.Longitude-b.Longitude)*Math.cos(a.Latitude*Math.PI/180));
+function dayRoute(a){const st=dayStops(a);if(!st.length)return null;const fromHotel=!(st[0].Stop===0&&!(LEGS[a]||{}).start);
+ const pts=(HOTELR&&fromHotel&&st[0]!==HOTELR?[HOTELR]:[]).concat(st),lab=r=>r===HOTELR?"hotel":r.Stop===0?"airport":"stop "+r.Stop,from=lab(pts[0]),to=lab(pts[pts.length-1]);
+ while(pts.length>GM_MAX_WP+2){let m=1;for(let k=2;k<pts.length-1;k++)if(gmGap(pts[k],pts[k+1])<gmGap(pts[m],pts[m+1]))m=k;pts.splice(m,1)}
+ const wp=pts.slice(1,-1).map(llOf).join("%7C"),origin=pts.length>1?`&origin=${llOf(pts[0])}`:"";
+ return{from,to,url:`https://www.google.com/maps/dir/?api=1${origin}&destination=${llOf(pts[pts.length-1])}${wp?"&waypoints="+wp:""}`}}
+function routeH(a){const R=dayRoute(a);return R?`<div class="route"><a class="lnk" href="${R.url}" target="_blank" rel="noopener" aria-label="Open the day in Google Maps, ${esc(a)}, ${R.from} to ${R.to} (opens in new tab)">Open the day in Google Maps</a></div>`:""}
 
 // ---------- Bookings ----------
 const BKre=/\bbook(?:ed|ing)?\b|\breserv|\btickets\b/i;
