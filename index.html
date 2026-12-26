@@ -209,7 +209,6 @@ body:not(.cm-cat) .flow .tag.pl{position:absolute;width:var(--bw);height:var(--b
 /* Map marks */
 .legend{position:absolute;top:var(--s3);right:var(--s3);z-index:1000;padding:var(--s2) var(--s3);background:var(--surface);border:var(--bw2) solid var(--ink);font-size:var(--fs-xs);line-height:var(--lh-t)}
 #lmap:has(.leaflet-popup)~.legend{visibility:hidden}
-.legend p{margin:0 0 var(--s1);color:var(--muted)}
 .legend ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}
 .legend li{display:flex;align-items:center;gap:var(--s2);font-weight:var(--fw-b)}
 .ld{flex:none;width:var(--ic);height:var(--ic);border-width:var(--bw3);font-size:var(--fs-xs)}
@@ -255,7 +254,6 @@ body:not(.cm-cat) .flow .tag.pl{position:absolute;width:var(--bw);height:var(--b
  .fpanel{left:0;right:0;bottom:0;max-height:85dvh;border-width:var(--bw3) 0 0;padding-bottom:env(safe-area-inset-bottom)}
  .fpf .btn1{flex:1}
  .legend{left:calc(var(--s3) * 2 + var(--tap));width:fit-content;margin-left:auto;padding:var(--s1) var(--s2)}
- .legend p{position:absolute;width:var(--bw);height:var(--bw);overflow:hidden;clip-path:inset(50%)}
  .legend ul{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2)}.legend li{gap:var(--s1)}.legend .lf{display:none}.legend .lsh{display:inline}}
 @media(max-width:374px){.tseg .tl{display:none}.hb{padding:0 var(--s1)}h1{font-size:var(--fs-m)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -516,7 +514,7 @@ const legEl=document.getElementById("legend");
 function renderLegend(){const cat=cmode==="category";
  const rows=cat?Object.entries(KN).map(([k,n])=>`<li><i class="ld k-${k}${k==="hotel"?" hotel":""}" aria-hidden="true">${k==="hotel"?"H":""}</i><span class="lf">${n[0]}</span><span class="lsh" aria-hidden="true">${n[2]}</span></li>`)
   :ST.map((x,i)=>D.some(r=>grp(r)===i&&r["Plan status"]!=="Hotel")?`<li><i class="ld s${i}" aria-hidden="true"></i>${x[0]}</li>${i===0?'<li><i class="ld s0 bkd" aria-hidden="true"></i>Booked</li>':""}`:"").concat(D.some(r=>r.Category==="HOTEL")?['<li><i class="ld hotel" aria-hidden="true">H</i>Hotel</li>']:[]);
- legEl.innerHTML=`<p>${cat?"Colors show the category":"Pins show the status"}</p><ul role="list">${rows.join("")}</ul>`}
+ legEl.innerHTML=`<ul role="list">${rows.join("")}</ul>`}
 const setCmode=m=>{cmode=m;document.body.classList.toggle("cm-cat",m==="category");cmW.querySelectorAll("[data-cm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cm===m));renderLegend();if(typeof LM!=="undefined"&&LM)arrange();try{localStorage.setItem("tk-colormode",m)}catch(err){}};
 cmW.onclick=e=>{const b=e.target.closest("[data-cm]");if(b)setCmode(b.dataset.cm)};
 setTimeout(()=>setCmode(cmode),0);
